@@ -1,0 +1,123 @@
+{
+  "properties": {
+    "defaultEditor": {
+      "type": "string",
+      "title": "Default editor",
+      "description": "The default editor for AnythingJumper. Switch Default Editor remembers a quick choice in plugin storage; changing this setting replaces that choice. The status bar shows the effective editor.",
+      "enum": [
+        "Visual Studio Code",
+        "Trae",
+        "Trae CN",
+        "Cursor",
+        "Windsurf",
+        "Void",
+        "Kiro",
+        "Qoder",
+        "CatPaw",
+        "Antigravity",
+        "CodeBuddy",
+        "CodeArts IDE",
+        "ZCode",
+        "iFlyCode"
+      ],
+      "default": "Visual Studio Code"
+    },
+    "platform": {
+      "type": "string",
+      "title": "Launcher",
+      "description": "How AnythingJumper starts the editor. Auto detects Windows from the project path and uses macOS otherwise; pick Linux to launch through sh.",
+      "enum": ["auto", "windows", "macos", "linux"],
+      "default": "auto"
+    },
+    "workspaceFile": {
+      "type": "string",
+      "title": "Workspace file",
+      "description": "Optional .code-workspace file opened instead of a folder, so a multi-root project opens the same way in the target editor. Relative paths are resolved against the project root.",
+      "default": ""
+    },
+    "vscodePath": {
+      "type": "string",
+      "title": "Visual Studio Code executable",
+      "description": "Full path to the editor, for example C:\\Users\\you\\AppData\\Local\\Programs\\Microsoft VS Code\\Code.exe or /Applications/Visual Studio Code.app. Leave empty to use the code command from PATH.",
+      "default": ""
+    },
+    "traePath": {
+      "type": "string",
+      "title": "Trae executable",
+      "description": "Full path to the Trae executable or .app bundle. Leave empty to use the trae command from PATH.",
+      "default": ""
+    },
+    "traeCnPath": {
+      "type": "string",
+      "title": "Trae CN executable",
+      "description": "Full path to the Trae CN executable or .app bundle. Leave empty to use the trae-cn command from PATH.",
+      "default": ""
+    },
+    "cursorPath": {
+      "type": "string",
+      "title": "Cursor executable",
+      "description": "Full path to the Cursor executable or .app bundle. Leave empty to use the cursor command from PATH.",
+      "default": ""
+    },
+    "windsurfPath": {
+      "type": "string",
+      "title": "Windsurf executable",
+      "description": "Full path to the Windsurf executable or .app bundle. Leave empty to use the windsurf command from PATH.",
+      "default": ""
+    },
+    "voidPath": {
+      "type": "string",
+      "title": "Void executable",
+      "description": "Full path to the Void executable or .app bundle. Leave empty to use the void command from PATH.",
+      "default": ""
+    },
+    "kiroPath": {
+      "type": "string",
+      "title": "Kiro executable",
+      "description": "Full path to the Kiro executable or .app bundle. Leave empty to use the kiro command from PATH.",
+      "default": ""
+    },
+    "qoderPath": {
+      "type": "string",
+      "title": "Qoder executable",
+      "description": "Full path to the Qoder executable or .app bundle. Leave empty to use the qoder command from PATH.",
+      "default": ""
+    },
+    "catpawPath": {
+      "type": "string",
+      "title": "CatPaw executable",
+      "description": "Full path to the CatPaw executable or .app bundle. Leave empty to use the catpaw command from PATH.",
+      "default": ""
+    },
+    "antigravityPath": {
+      "type": "string",
+      "title": "Antigravity executable",
+      "description": "Full path to the Antigravity executable or .app bundle. Leave empty to use the antigravity command from PATH.",
+      "default": ""
+    },
+    "codebuddyPath": {
+      "type": "string",
+      "title": "CodeBuddy executable",
+      "description": "Full path to the CodeBuddy executable or .app bundle. Leave empty to use the codebuddy command from PATH.",
+      "default": ""
+    },
+    "codeartsPath": {
+      "type": "string",
+      "title": "CodeArts IDE executable",
+      "description": "Full path to the CodeArts IDE executable or .app bundle, for example C:\\Program Files\\CodeArts IDE\\bin\\codearts.cmd. Leave empty to use the codearts command from PATH.",
+      "default": ""
+    },
+    "zcodePath": {
+      "type": "string",
+      "title": "ZCode executable",
+      "description": "Full path to the ZCode executable or .app bundle. Leave empty to use the zcode command from PATH.",
+      "default": ""
+    },
+    "iflycodePath": {
+      "type": "string",
+      "title": "iFlyCode executable",
+      "description": "Full path to the iFlyCode executable or .app bundle. Leave empty to use the iflycode command from PATH.",
+      "default": ""
+    }
+  }
+}

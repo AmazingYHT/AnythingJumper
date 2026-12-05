@@ -1,0 +1,132 @@
+id = "amazingyht.anythingjumper"
+name = "AnythingJumper"
+version = "0.1.1"
+description = "Jump from OpenIDEA to VS Code, Trae, Cursor, Windsurf, Void, Kiro, Qoder, CatPaw, Antigravity or CodeBuddy. Opens the same project and file and keeps the cursor position."
+authors = ["AmazingYHT"]
+homepage = "https://github.com/AmazingYHT/AnythingJumper"
+license = "Apache-2.0"
+change-notes = "0.1.1 — add a persistent default-editor switcher and a settings shortcut; keep activation event-free so the plugin loads reliably, and explain missing Windows executable paths without garbled output."
+categories = ["tools"]
+icon = "icon.svg"
+engines.openidea = "^1.4"
+wasm = "dist/plugin.wasm"
+activation = ["on-startup-finished"]
+
+# editor.read: the focused file and the cursor position.
+# project.read: the project root and the selected file or folder.
+# storage: remember the default editor selected from the switcher.
+# process:cmd / process:open / process:sh: run the platform launcher that
+# starts the external editor the user configured. They are optional: grant the
+# one your platform needs (cmd on Windows, open on macOS, sh on Linux).
+[capabilities]
+required = ["editor.read", "project.read", "storage"]
+optional = ["process:cmd", "process:open", "process:sh"]
+
+[[contributes.commands]]
+id = "jump"
+title = "AnythingJumper: Open in Default Editor"
+category = "AnythingJumper"
+
+[[contributes.commands]]
+id = "switch-editor"
+title = "AnythingJumper: Switch Default Editor…"
+category = "AnythingJumper"
+
+[[contributes.commands]]
+id = "open-settings"
+title = "AnythingJumper: Settings…"
+category = "AnythingJumper"
+
+[[contributes.commands]]
+id = "jump-file"
+title = "AnythingJumper: Open File (Ultra-Fast)"
+category = "AnythingJumper"
+
+# Two default shortcuts, matching EditorJumper:
+# Alt+Shift+O: standard jump — opens project + file and lands on the cursor line.
+# Alt+Shift+P: ultra-fast jump — on macOS opens the file without loading the
+#   project; on Windows/Linux behaves identically to Alt+Shift+O.
+# "Open in <editor>" quick entries live in the status bar menu and reuse `jump`
+# with an argument, so they don't clutter the keymap list.
+[[contributes.keymaps]]
+command = "jump"
+key = "Alt+Shift+O"
+mac = "Alt+Shift+O"
+
+[[contributes.keymaps]]
+command = "jump-file"
+key = "Alt+Shift+P"
+mac = "Alt+Shift+P"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "jump"
+submenu = "AnythingJumper"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "jump-file"
+submenu = "AnythingJumper"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "switch-editor"
+submenu = "AnythingJumper"
+
+[[contributes.menus]]
+menu = "editorTab.context"
+command = "jump"
+submenu = "AnythingJumper"
+
+[[contributes.menus]]
+menu = "editorTab.context"
+command = "jump-file"
+submenu = "AnythingJumper"
+
+[[contributes.menus]]
+menu = "editorTab.context"
+command = "switch-editor"
+submenu = "AnythingJumper"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "jump"
+submenu = "AnythingJumper"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "jump-file"
+submenu = "AnythingJumper"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "switch-editor"
+submenu = "AnythingJumper"
+
+[[contributes.menus]]
+menu = "tools"
+command = "jump"
+
+[[contributes.menus]]
+menu = "tools"
+command = "jump-file"
+
+[[contributes.menus]]
+menu = "tools"
+command = "switch-editor"
+
+[[contributes.menus]]
+menu = "tools"
+command = "open-settings"
+
+[contributes.settings]
+title = "AnythingJumper"
+schema = "settings.schema.json"
+
+[[contributes.statusBar]]
+id = "anythingjumper"
+text = "AnythingJumper"
+tooltip = "Open the current file in an external editor"
+command = "jump"
+align = "right"
+priority = 100
